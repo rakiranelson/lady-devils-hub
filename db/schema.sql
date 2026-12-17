@@ -26,17 +26,12 @@ CREATE TABLE users (
     jersey_num INT,
 
     -- duke users specific --
-    duke_email VARCHAR(255) UNIQUE,
-
-    -- external users specific --
-    external_email VARCHAR(255) UNIQUE,
-    hash_password TEXT,
+    netid VARCHAR(20) NOT NULL,
 
     is_admin BOOLEAN DEFAULT FALSE,
 
-    CHECK (user_type IN ('player', 'staff', 'alum')),
+    CHECK (user_type IN ('player', 'staff')),
     CHECK (class_year >= 2020 AND class_year < 9999),
-    CHECK (duke_email IS NOT NULL OR external_email IS NOT NULL)
 
 );
 

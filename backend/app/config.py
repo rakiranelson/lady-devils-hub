@@ -12,7 +12,14 @@ class Settings(BaseSettings):
     TEST_DATABASE_URL: str  # for testing db
     ALLOWED_ORIGINS: str
 
-    SECRET_KEY: str = ""
+    DUKE_CLIENT_ID: str = ""
+    DUKE_CLIENT_SECRET: str = ""
+    DUKE_AUTHORIZATION_URL: str = ""
+    DUKE_TOKEN_URL: str = ""
+    REDIRECT_URI: str = (
+        "http://localhost:3000/auth/callback"  # https://vcm-55838.vm.duke.edu/auth/callback
+    )
+    SESSION_KEY_SECRET: str = ""
 
     @field_validator("ALLOWED_ORIGINS")
     @classmethod
