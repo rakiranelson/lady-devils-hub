@@ -23,7 +23,7 @@ def me_endpoint(request: Request):
     return get_current_user(request)
 
 
-@router.post("/logout", status_code=status.HTTP_204_NO)
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout_endpoint(request: Request):
     logout(request)
     return

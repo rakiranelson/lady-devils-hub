@@ -1,9 +1,7 @@
-from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from datetime import date, datetime
-from app.core.timezone import LOCAL_TZ
 
 from models.user import User
 from models.executive import Executive
