@@ -54,7 +54,9 @@ def setup_test_db():
         select(Semester).where(Semester.semester == "fall", Semester.term_year == 2026)
     )
 
-    app_config = AppConfig(current_semester_id=fall_2026.id)
+    app_config = AppConfig(
+        current_semester_id=fall_2026.id, registration_code="fall2026-abcd"
+    )
     session.add(app_config)
     session.commit()
 

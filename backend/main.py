@@ -6,6 +6,7 @@ from app.config import settings
 
 from app.routers.events import router as events_router
 from app.routers.announcements import router as announcements_router
+from app.routers.auth import router as auth_router
 
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 3
 
@@ -13,6 +14,7 @@ app = FastAPI()
 
 app.include_router(events_router)
 app.include_router(announcements_router)
+app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,

@@ -5,13 +5,14 @@ CREATE TABLE semesters(
 
     CHECK (semester IN ('fall', 'spring')),
     CHECK (term_year >= 2020 AND term_year < 9999),
-    UNIQUE (semester, term_year)
+    UNIQUE (semester, term_year),
 
 );
 
 CREATE TABLE app_config (
     config_id INT NOT NULL PRIMARY KEY DEFAULT 1,
-    current_semester_id INT NOT NULL REFERENCES semesters(id)
+    current_semester_id INT NOT NULL REFERENCES semesters(id),
+    registration_code VARCHAR(50) NOT NULL,
 );
 
 CREATE TABLE users (

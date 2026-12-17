@@ -20,8 +20,5 @@ class User(Base):
     class_year: Mapped[Optional[int]]
     jersey_num: Mapped[Optional[int]]
 
-    duke_email: Mapped[Optional[str]] = mapped_column(String(255))
-    external_email: Mapped[Optional[str]] = mapped_column(String(255))
-    hash_password: Mapped[Optional[str]]
-
+    netid: Mapped[Optional[str]] = mapped_column(String(20))
     is_admin: Mapped[bool] = mapped_column(FetchedValue())

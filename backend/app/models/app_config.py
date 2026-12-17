@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, select
+from sqlalchemy import ForeignKey, String, select
 from sqlalchemy.orm import Mapped, mapped_column, relationship, Session
 
 from app.db.connection import Base
@@ -11,8 +11,7 @@ class AppConfig(Base):
 
     config_id: Mapped[int] = mapped_column(primary_key=True)
     current_semester_id: Mapped[int] = mapped_column(ForeignKey("semesters.id"))
-
-    current = relationship("Semester")
+    registration_code: Mapped[str] = mapped_column(String(20))
 
 
 def get_app_config(db: Session):

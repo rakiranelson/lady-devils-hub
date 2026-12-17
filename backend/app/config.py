@@ -16,9 +16,7 @@ class Settings(BaseSettings):
     DUKE_CLIENT_SECRET: str = ""
     DUKE_AUTHORIZATION_URL: str = ""
     DUKE_TOKEN_URL: str = ""
-    REDIRECT_URI: str = (
-        "http://localhost:3000/auth/callback"  # https://vcm-55838.vm.duke.edu/auth/callback
-    )
+    REDIRECT_URI: str = ""
     SESSION_KEY_SECRET: str = ""
 
     @field_validator("ALLOWED_ORIGINS")

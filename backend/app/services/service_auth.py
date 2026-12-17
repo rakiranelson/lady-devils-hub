@@ -3,6 +3,7 @@ from fastapi import HTTPException, status
 from fastapi.responses import RedirectResponse
 
 from app.config import settings
+from models.app_config import get_app_config
 from utils.util_auth import *
 
 oauth = OAuth()
@@ -39,7 +40,7 @@ async def handle_callback(request, db):
         return RedirectResponse(url=HOMEPAGE)
 
     submitted_code = request.session.pop("pending_signup_code", None)
-    current_code = get_current_registration_code(db)
+    current_code = get_app_config(db).registration_code
 
     # if user isn't using correct registration code, direct them to not invited page
     if (submitted_code is not None) or (submitted_code != current_code):
