@@ -11,7 +11,9 @@ class Staff(Base):
 
     staff_id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
-    staff_role: Mapped[str] = mapped_column(String(50))
-    active_semester_id: Mapped[int] = mapped_column(ForeignKey("semesters.id"))
+    staff_role: Mapped[str] = mapped_column(String(100))
+    area_of_responsibility: Mapped[str]
+    start_semester_id: Mapped[int] = mapped_column(ForeignKey("semesters.id"))
+    end_semester_id: Mapped[int] = mapped_column(ForeignKey("semesters.id"))
 
     user = relationship("User")

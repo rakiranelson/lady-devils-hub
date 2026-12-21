@@ -13,12 +13,9 @@ class User(Base):
     firstname: Mapped[str] = mapped_column(String(255))
     lastname: Mapped[str] = mapped_column(String(255))
     user_type: Mapped[str] = mapped_column(String(20))
+    phone_num: Mapped[str] = mapped_column(String(20))
 
-    joined_semester_id: Mapped[Optional[int]] = mapped_column(
-        ForeignKey("semesters.id")
-    )
-    class_year: Mapped[Optional[int]]
-    jersey_num: Mapped[Optional[int]]
+    netid: Mapped[str] = mapped_column(String(20))
+    duke_email: Mapped[str] = mapped_column(String(255))
 
-    netid: Mapped[Optional[str]] = mapped_column(String(20))
     is_admin: Mapped[bool] = mapped_column(FetchedValue())
