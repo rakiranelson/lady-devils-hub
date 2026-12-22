@@ -4,7 +4,7 @@ import { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import api from "@/lib/api";
-import { CreateAnnouncementCard, OldAnnouncement } from "@/app/executive-tools/_components/CreateAnnouncementCard";
+import { CreateAnnouncementCard, OldAnnouncement } from "@/app/(protected)/executive-tools/_components/CreateAnnouncementCard";
 
 
 export default function EditAnnouncement({ params }: { params: Promise<{ announcementId: string }>}) {

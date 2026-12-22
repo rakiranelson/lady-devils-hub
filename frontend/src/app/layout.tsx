@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Rajdhani } from "next/font/google";
 import "./globals.css";
-import AppLayout from "@/app/AppLayout"
-import { SemesterProvider } from "@/contexts/SemesterContext"
-import { SidebarContentProvider} from "@/contexts/SidebarContext";
 import { CurrentUserProvider } from "@/contexts/CurrentUserContext";
-import ModalProvider from "@/contexts/ModalContext";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -26,13 +22,9 @@ export const metadata: Metadata = {
   description: "Centralized platform for scheduling, attendance, tournaments, communication, and team coordination",
 };
 
-export default function RootLayout({
-  children, modal
-}: Readonly<{
-  children: React.ReactNode;
-  modal: React.ReactNode;
-}>) {
-
+export default function RootLayout(
+  { children }: Readonly<{ children: React.ReactNode }>) {
+    
   return (
     <html
       lang="en"
@@ -41,17 +33,9 @@ export default function RootLayout({
       <body className="h-screen flex scrollbar-thumb-muted-2 scrollbar-track-transparent overflow-hidden">
         <TooltipProvider>
           <CurrentUserProvider>
-            <ModalProvider>
-              <SemesterProvider>
-                <SidebarContentProvider>
-                  <AppRouterCacheProvider>
-                    <AppLayout modal={modal}>
-                      {children}
-                    </AppLayout>
-                  </AppRouterCacheProvider>
-                </SidebarContentProvider>
-              </SemesterProvider>
-            </ModalProvider>
+            <AppRouterCacheProvider>
+                {children}
+            </AppRouterCacheProvider>
           </CurrentUserProvider>
         </TooltipProvider>
       </body>

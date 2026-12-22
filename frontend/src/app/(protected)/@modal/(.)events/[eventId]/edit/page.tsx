@@ -2,7 +2,7 @@
 
 import { use, useState, useEffect } from "react";
 import { redirect, useRouter } from "next/navigation";
-import { CreateEventCard, OldEvent } from "@/app/executive-tools/_components/CreateEventCard";
+import { CreateEventCard, OldEvent } from "@/app/(protected)/executive-tools/_components/CreateEventCard";
 
 import api from "@/lib/api";
 
