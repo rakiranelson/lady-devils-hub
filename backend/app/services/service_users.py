@@ -49,6 +49,12 @@ def create_profile(request: Request, user_info, db: Session):
             status_code=status.HTTP_400_BAD_REQUEST, detail="No pending signup"
         )
 
+    """
+    - check format of phone number
+    - check format of email
+    - make sure first inital of first/last name are capital
+    """
+
     new_user = User(
         firstname=user_info.firstname,
         lastname=user_info.lastname,
@@ -115,3 +121,19 @@ def create_profile(request: Request, user_info, db: Session):
     request.session.pop("pending_netid", None)
     request.session.pop("pending_duke_email", None)
     request.session.pop("pending_user_type", None)
+
+
+def get_user_name(request: Request, db: Session):
+
+    user_id = request.session.get("user_id")
+    user = db.scalar(select(User).where(User.id == user_id))
+
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="User not found."
+        )
+
+    return {
+        "name": f"{user.firstname} {user.lastname}",
+        "initials": f"{user.firstname[0]}{user.lastname[0]}",
+    }

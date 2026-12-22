@@ -112,7 +112,7 @@ def get_current_user(request, db: Session):
     current_start_year = get_term_start_year(current_semester)
     is_exec = get_is_exec(user_id, current_start_year)
 
-    return {"user_id": user_id, "is_admin": is_admin, "is_exec": is_exec}
+    return {"id": user_id, "is_admin": is_admin, "is_exec": is_exec}
 
 
 def logout(request):

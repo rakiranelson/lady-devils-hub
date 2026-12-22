@@ -1,12 +1,3 @@
-from sqlalchemy.orm import Session
-from sqlalchemy import select
-
-from datetime import date, datetime
-
-from models.user import User
-from models.executive import Executive
-
-
 def build_stints_from_semester_ids(semester_ids, still_active=False):
     """
     Collapses a sorted list of semester_ids into (start, end) stint pairs,
