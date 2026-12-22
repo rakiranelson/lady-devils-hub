@@ -1,14 +1,15 @@
 "use client";
 
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { useSelectedLayoutSegment } from "next/navigation";
 
-export const ModalContext = createContext(false);
+const ModalContext = createContext<boolean | undefined>(undefined);
 
 export default function ModalProvider(
     { children }: { children: React.ReactNode }) {
     
     const modalSegments = useSelectedLayoutSegment("modal");
+    console.log("modalSegments:", modalSegments);
     const isModal = modalSegments != null && modalSegments.length > 0 && modalSegments[0] !== "__DEFAULT__";
 
     return (
@@ -17,3 +18,11 @@ export default function ModalProvider(
         </ModalContext.Provider>
     );
 };
+
+export function useModal() {
+    const context = useContext(ModalContext);
+    if (context === undefined) {
+        throw new Error("useModal must be used within ModalProvider");
+    }
+    return context;
+}

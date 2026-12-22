@@ -1,19 +1,39 @@
 "use client";
-import { createContext } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import api from "@/lib/api";
 
 
-export const SemesterContext = createContext<string>(""); 
+const SemesterContext = createContext<string | undefined>(undefined); 
 
-// run a query to get the current semester
-const currentSemester = "Fall 2026"
-
-export default function SemesterProvider(
+export function SemesterProvider(
     { children }: { children: React.ReactNode }) {
 
+    const [semester, setSemester] = useState<string>("") 
+
+    const fetchSemester = async () => {
+        try {
+            const response = await api.get("/semesters/current");
+            setSemester(response.data["semester"]);
+        } catch(err) {
+            console.error(err);
+        }
+    }
+
+    useEffect(() => {
+      fetchSemester()
+    }, [])
+
     return (
-        <SemesterContext.Provider value={currentSemester}>
+        <SemesterContext.Provider value={semester}>
             { children }
         </SemesterContext.Provider>
     );
 };
 
+export function useSemester() {
+    const context = useContext(SemesterContext)
+    if (context  === undefined) {
+      throw new Error("useSemester must be used within SemesterProvider");
+    }
+    return context;
+}

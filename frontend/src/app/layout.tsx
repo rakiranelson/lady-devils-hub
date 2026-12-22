@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Rajdhani } from "next/font/google";
 import "./globals.css";
 import AppLayout from "@/app/AppLayout"
-import SemesterProvider from "@/contexts/SemesterContext"
-import SidebarContentProvider from "@/contexts/SidebarContext";
-import CurrentUserProvider from "@/contexts/CurrentUserContext";
+import { SemesterProvider } from "@/contexts/SemesterContext"
+import { SidebarContentProvider} from "@/contexts/SidebarContext";
+import { CurrentUserProvider } from "@/contexts/CurrentUserContext";
 import ModalProvider from "@/contexts/ModalContext";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { TooltipProvider } from "@/components/ui/tooltip";
