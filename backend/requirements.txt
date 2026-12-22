@@ -8,5 +8,6 @@ python-dotenv
 tzdata
 pytest
 pytest-mock
-httpx
+httpx2
 authlib
+itsdangerous

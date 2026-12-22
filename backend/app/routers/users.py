@@ -5,7 +5,6 @@ from sqlalchemy.orm import Session
 from typing import Optional, Literal
 
 from app.db.connection import get_db
-
 from app.services.service_users import *
 
 router = APIRouter(prefix="/users", tags=["users"])

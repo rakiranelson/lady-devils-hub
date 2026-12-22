@@ -5,10 +5,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from models.app_config import get_app_config
-from models.executive import Executive
-from models.user import User
-from utils.util_semesters import get_term_start_year
+from app.models.app_config import get_app_config
+from app.models.executive import Executive
+from app.models.user import User
+from app.utils.util_semesters import get_term_start_year
 
 oauth = OAuth()
 oauth.register(
