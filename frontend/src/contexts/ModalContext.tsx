@@ -9,7 +9,6 @@ export default function ModalProvider(
     { children }: { children: React.ReactNode }) {
     
     const modalSegments = useSelectedLayoutSegment("modal");
-    console.log("modalSegments:", modalSegments);
     const isModal = modalSegments != null // modalSegments[0] !== "__DEFAULT__";
 
     return (
