@@ -89,7 +89,7 @@ export function SidebarContentProvider(
     );
 };
 
-export function useSidebarContext() {
+export function useSidebar() {
   const context = useContext(SidebarContext);
   if (context  === undefined) {
       throw new Error("useSidebarContext must be used within SidebarContentProvider");
@@ -97,7 +97,7 @@ export function useSidebarContext() {
   return context;
 }
 
-export function useMobileSidebarContext() {
+export function useMobileSidebar() {
   const context = useContext(MobileSidebarContext);
   if (context  === undefined) {
       throw new Error("useMobileSidebarContext must be used within SidebarContentProvider");
