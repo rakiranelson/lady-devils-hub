@@ -1,9 +1,9 @@
 "use client";
 
-import { useContext, useRef, useState} from "react";
-import { SemesterContext } from "@/contexts/SemesterContext";
-import { UserContext } from "@/contexts/CurrentUserContext";
-import { ModalContext } from "@/contexts/ModalContext";
+import { useRef, useState} from "react";
+import { useSemester } from "@/contexts/SemesterContext";
+import { useCurrentUser } from "@/contexts/CurrentUserContext";
+import { useModal } from "@/contexts/ModalContext";
 import Button from "@/components/Button"
 import MoreDetails from "@/components/MoreDetails";
 import Image from "next/image";
@@ -60,7 +60,7 @@ export type ExtendedTournamentProps = {
 };
 
 export function TournamentCard(tournament : TournamentProps & { onRefetch: () => void }) {
-    const isExec = useContext(UserContext)?.exec;
+    const isExec = useCurrentUser().user?.isExec
     
     const deadlinePassed = tournament.deadline
         ? new Date(tournament.deadline) < new Date()
@@ -135,9 +135,9 @@ export function TournamentCard(tournament : TournamentProps & { onRefetch: () =>
 
 export function TournamentDetails(tournament : ExtendedTournamentProps & { onRefetch: () => void }) {
 
-    const semester = useContext(SemesterContext);
-    const isExec = useContext(UserContext)?.exec;
-    const isModal = useContext(ModalContext);
+    const semester = useSemester();
+    const isExec = useCurrentUser().user?.isExec
+    const isModal = useModal();
 
     const detailsWrapperRef = useRef<HTMLDivElement>(null);
     const [frozenHeight, setFrozenHeight] = useState<number | null>(null);

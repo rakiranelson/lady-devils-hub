@@ -1,9 +1,9 @@
 "use client";
 
-import { useContext, useRef, useState} from "react";
-import { SemesterContext } from "@/contexts/SemesterContext";
-import { UserContext } from "@/contexts/CurrentUserContext";
-import { ModalContext } from "@/contexts/ModalContext";
+import { useRef, useState} from "react";
+import { useSemester } from "@/contexts/SemesterContext";
+import { useCurrentUser } from "@/contexts/CurrentUserContext";
+import { useModal } from "@/contexts/ModalContext";
 
 import Button from "@/components/Button"
 import MoreDetails from "@/components/MoreDetails";
@@ -49,7 +49,7 @@ export type ExtendedEventProps = {
 };
 
 export function GenericEventCard(event : EventProps & { onRefetch: () => void }) {
-    const isExec = useContext(UserContext)?.exec;
+    const isExec = useCurrentUser().user?.isExec
     
     return (
         <div className="max-w-[260px] md:max-w-[304px] aspect-[304/259]  flex flex-col text-sm bg-card rounded-[18px] hover:scale-102 transition-transform duration-200 select-none group relative">
@@ -133,9 +133,9 @@ export function GenericEventCard(event : EventProps & { onRefetch: () => void })
 
 export function EventDetails(event : ExtendedEventProps & { onRefetch: () => void }) {
     
-    const semester = useContext(SemesterContext);
-    const isExec = useContext(UserContext)?.exec;
-    const isModal = useContext(ModalContext);
+    const semester = useSemester();
+    const isExec = useCurrentUser().user?.isExec
+    const isModal = useModal();
 
     const detailsWrapperRef = useRef<HTMLDivElement>(null);
     const [frozenHeight, setFrozenHeight] = useState<number | null>(null);

@@ -1,7 +1,7 @@
 import PinIcon from "@/assets/icons/pin.svg";
 import AnnouncementEllipsis from "./AnnouncementEllipsis";
 import { useRef, useContext } from "react";
-import { UserContext } from "@/contexts/CurrentUserContext";
+import { useCurrentUser } from "@/contexts/CurrentUserContext";
 import linkify from "@/lib/linkify";
 
 export type AnnouncementProps = {
@@ -13,7 +13,7 @@ export type AnnouncementProps = {
 
 
 export function Announcement(announcement : AnnouncementProps & { onRefetch: () => void }) {
-    const isExec = useContext(UserContext)?.exec;
+    const isExec = useCurrentUser().user?.isExec
     const announcementRef = useRef<HTMLDivElement>(null);
 
     return (

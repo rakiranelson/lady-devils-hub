@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useContext } from "react";
 import BackIcon from "@/assets/icons/back.svg";
-import { ModalContext } from "@/contexts/ModalContext";
+import { useModal } from "@/contexts/ModalContext";
 
 type Props = {
     title: string;
@@ -11,7 +11,7 @@ type Props = {
 
 export default function GoBack({ title = "", color } : Props) {  
     const router = useRouter();
-    const isModal = useContext(ModalContext);
+    const isModal = useModal();
 
     const handleBackNavigation = () => {
         isModal ? router.back() : router.push("/events");

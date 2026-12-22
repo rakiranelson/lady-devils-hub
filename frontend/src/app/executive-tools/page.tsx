@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext } from "react";
-import { SemesterContext } from "@/contexts/SemesterContext";
+import { useSemester } from "@/contexts/SemesterContext";
 import Header from "@/components/Header";
 import useScrollFade from "@/hooks/useScrollFade";
 import ManagementContainer from "./_components/ManagementContainer";
@@ -9,7 +9,7 @@ import AnalyticsContainer from "./_components/AnalyticsContainer";
 
 export default function ExecutiveTools() {
 
-  const semester = useContext(SemesterContext)
+  const semester = useSemester();
   const { scrollContainer, handleScroll, showFade } = useScrollFade<HTMLDivElement>();
   return (
     <div className="h-full flex flex-col">

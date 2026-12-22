@@ -1,12 +1,9 @@
-"use client";
-
-import { useContext } from "react";
-import { SemesterContext } from "@/contexts/SemesterContext"
+import { useSemester } from "@/contexts/SemesterContext"
 import Header from "@/components/Header"
 
 export default function Admin() {
 
-  const semester = useContext(SemesterContext)
+  const semester = useSemester();
   return (
     <div className="h-full flex flex-col">
       <Header title="Admin Settings" semester={ semester }/>

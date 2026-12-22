@@ -10,7 +10,7 @@ export default function ModalProvider(
     
     const modalSegments = useSelectedLayoutSegment("modal");
     console.log("modalSegments:", modalSegments);
-    const isModal = modalSegments != null && modalSegments.length > 0 && modalSegments[0] !== "__DEFAULT__";
+    const isModal = modalSegments != null // modalSegments[0] !== "__DEFAULT__";
 
     return (
         <ModalContext.Provider value={isModal}>

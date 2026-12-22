@@ -1,8 +1,8 @@
 "use client"
 
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import SidebarContent from "@/components/SidebarContent";
-import { MobileSidebarContext } from "@/contexts/SidebarContext";
+import { useMobileSidebar } from "@/contexts/SidebarContext";
 import useMediaQuery from "@/hooks/useMediaQuery";
 
 import { usePathname } from "next/navigation";
@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip"
 
 
 export default function MobileSidebar() {
-    const mobile = useContext(MobileSidebarContext);
+    const mobile = useMobileSidebar();
 
     const pathname = usePathname();
     const isDesktop = useMediaQuery("(min-width: 850px)")

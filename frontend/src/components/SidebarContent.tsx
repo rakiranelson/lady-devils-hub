@@ -1,8 +1,8 @@
 "use client"
-import { useContext, useEffect, useState } from "react";
-import { SidebarContext } from "@/contexts/SidebarContext";
-import { MobileSidebarContext } from "@/contexts/SidebarContext";
-import { ModalContext } from "@/contexts/ModalContext";
+import { useEffect, useState } from "react";
+import { useSidebar } from "@/contexts/SidebarContext";
+import { useMobileSidebar } from "@/contexts/SidebarContext";
+import { useModal } from "@/contexts/ModalContext";
 
 import ProfileIcon from "@/components/ProfileIcon";
 import LogoutIcon from "@/assets/icons/logout.svg";
@@ -16,13 +16,13 @@ export default function SidebarContent() {
 
     const pathname = usePathname();
     const [activePath, setActivePath] = useState("/");
-    const user = useContext(SidebarContext);
-    const mobile = useContext(MobileSidebarContext);
-    const isModal = useContext(ModalContext);
+    const sidebar = useSidebar();
+    const mobile = useMobileSidebar();
+    const isModal = useModal();
 
-    const items = user.navItems;
-    const name = user.name;
-    const profile = user.profile
+    const items = sidebar.navItems;
+    const name = sidebar.name;
+    const profile = sidebar.profile
 
     useEffect(() => {
         if (!isModal) {

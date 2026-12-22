@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useContext, useLayoutEffect} from "react";
-import { UserContext } from "@/contexts/CurrentUserContext";
+import { useState, useRef, useLayoutEffect} from "react";
+import { useCurrentUser } from "@/contexts/CurrentUserContext";
 import DropDownIcon from "@/assets/icons/dropDown.svg";
 import RVSPTable from "./RSVPTable";
 import RegisterTable from "./RegisterTable";
@@ -44,7 +44,7 @@ type responses = RSVPPlayerView | RSVPExecView | RegisterPlayerView | RegisterEx
 
 export function RVSPList({ label, handleRSVPOpen, handleRSVPClose, pageScrollRef, maxHeight, isTournament=false }: props) {
 
-    const isExec = useContext(UserContext)?.exec;
+    const isExec = useCurrentUser().user?.isExec
     // const isExecView = (event: responses) => "noGoing" in event;
 
     const [isOpen, setIsOpen] = useState(false);

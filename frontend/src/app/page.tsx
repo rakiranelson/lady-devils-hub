@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useContext, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { SemesterContext } from "@/contexts/SemesterContext"
+import { useSemester } from "@/contexts/SemesterContext"
 import Header from "@/components/Header"
 import AnnouncementContainer from "@/components/AnnouncementContainer";
 import { EventContainer, Event } from "@/components/EventContainer";
@@ -100,7 +100,7 @@ export default function Home() {
   ];
 
 
-  const semester = useContext(SemesterContext)
+  const semester = useSemester();
 
   const isThreeColumns = useMediaQuery("(min-width: 640px)");
 

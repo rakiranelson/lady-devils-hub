@@ -1,7 +1,7 @@
 "use client";
 
-import { useContext, useEffect, useMemo, Suspense } from "react";
-import { SemesterContext } from "@/contexts/SemesterContext";
+import { useEffect, useMemo, Suspense } from "react";
+import { useSemester } from "@/contexts/SemesterContext";
 import Header from "@/components/Header";
 import PlayFilter from "./_components/PlayFilter";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,7 +15,7 @@ function PlaybookContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const semester = useContext(SemesterContext);
+  const semester = useSemester();
 
   const activeFilter = searchParams.get("type") ?? "offense";
   const setActiveFilter = (filter: string) => {

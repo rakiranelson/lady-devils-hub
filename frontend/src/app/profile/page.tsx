@@ -1,7 +1,4 @@
-"use client";
-
-import { useContext } from "react";
-import { SemesterContext } from "@/contexts/SemesterContext";
+import { useSemester } from "@/contexts/SemesterContext";
 import Header from "@/components/Header";
 import { PositionChip, Position } from "@/components/PositionChip";
 import { InfoCard, InfoCardProps } from "./_components/InfoCard";
@@ -13,7 +10,7 @@ import { chipColors } from "@/lib/chipColors";
 
 export default function Profile() {
 
-  const semester = useContext(SemesterContext)
+  const semester = useSemester();
 
   const UserInfo: DisplayProps[] = [
     {

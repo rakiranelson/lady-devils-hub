@@ -1,8 +1,7 @@
 "use client";
 
-import { useContext } from "react";
 import Link from "next/link";
-import { UserContext } from "@/contexts/CurrentUserContext";
+import { useCurrentUser } from "@/contexts/CurrentUserContext";
 
 import SearchBar from "@/components/SearchBar";
 import { StatusPill, StatusPillSuspense } from "@/components/StatusPill";
@@ -21,8 +20,7 @@ type ToolBarProps = {
 };
 
 export default function EventToolBar({ past, setPast, activeFilter, setActiveFilter, eventCount }: ToolBarProps) {
-    const isExec = useContext(UserContext)?.exec;
-    
+    const isExec = useCurrentUser().user?.isExec
 
     return (
         <div className="py-3 overflow-visible flex gap-x-5 flex flex-col flex-wrap">

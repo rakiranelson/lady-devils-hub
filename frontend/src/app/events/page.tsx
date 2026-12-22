@@ -1,7 +1,7 @@
 "use client";
 
-import { useContext, useState, useMemo, useEffect, Suspense } from "react";
-import { SemesterContext } from "@/contexts/SemesterContext"
+import { useState, useMemo, useEffect, Suspense } from "react";
+import { useSemester } from "@/contexts/SemesterContext"
 import Header from "@/components/Header";
 import EventToolBar from "./_components/EventToolBar";
 import { EventContainer, Event } from "@/components/EventContainer";
@@ -17,7 +17,7 @@ function EventsContent() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const pathname = usePathname();
 
-  const semester = useContext(SemesterContext);
+  const semester = useSemester();
   const [past, setPast] = useState(searchParams.get("past") === "true");
   const [activeFilter, setActiveFilter] = useState(searchParams.get("type")?.toLowerCase() ?? "all");
 

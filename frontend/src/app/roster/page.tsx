@@ -1,7 +1,7 @@
 "use client";
 
-import { useContext, useEffect, Suspense } from "react";
-import { SemesterContext } from "@/contexts/SemesterContext";
+import { useEffect, Suspense } from "react";
+import { useSemester } from "@/contexts/SemesterContext";
 import Header from "@/components/Header";
 import RosterToolBar from "./_components/RosterToolBar";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -14,7 +14,7 @@ function RosterContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const semester = useContext(SemesterContext)
+  const semester = useSemester();
 
   const seasonSlug = searchParams.get("season");
   const selectedSeason = seasonSlug ? unslugify(seasonSlug) : semester;

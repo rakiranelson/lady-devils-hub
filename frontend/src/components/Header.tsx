@@ -1,5 +1,4 @@
-import { useContext } from "react";
-import { MobileSidebarContext } from "@/contexts/SidebarContext";
+import { useMobileSidebar } from "@/contexts/SidebarContext";
 import HamburgerIcon from "@/assets/icons/hamburger.svg";
 import ChecklistIcon from "@/assets/icons/checklist.svg";
 import AlertIcon from "@/assets/icons/alert.svg";
@@ -11,7 +10,7 @@ type HeaderProps = {
 
 export default function Header({ title, semester }: HeaderProps) {
 
-    const mobile = useContext(MobileSidebarContext);
+    const mobile = useMobileSidebar();
 
     return (
         <div className="h-18 w-full flex justify-between sticky top-0 z-50 bg-gradient-to-b from-background to-[hsl(231,30%,12%)] p-3 pl-5 pr-5 font-heading select-none">
