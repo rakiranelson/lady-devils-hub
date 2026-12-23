@@ -6,7 +6,6 @@ import api from "@/lib/api";
 
 export default function Login() {
 
-    // add shadow later
     const [dukeButtonSelect, setDukeButtonSelect] = useState<boolean>(false);
 
     const handleLogin = async () => {
@@ -16,7 +15,7 @@ export default function Login() {
 
     return (
         <div className="w-full h-full flex select-none text-center">
-            <div className="flex-[3] bg-gradient-to-b from-primary to-primary-dark flex flex-col items-center justify-center px-5 text-white">
+            <div className="flex-[3] bg-gradient-to-b from-primary to-primary-dark flex flex-col items-center justify-center px-5 text-white shadow-[5px_0px_5px_0px_rgba(0,0,0,0.25)]">
                 <div className="animate-bounce [animation-iteration-count:2] [animation-fill-mode:forwards] flex flex-col items-center">
                     <LadyDevilsLogo className="w-full max-w-[20rem] h-auto"/>
                     <span className="text-lg px-8">Built for Duke Women’s Flag Football</span>
@@ -25,7 +24,7 @@ export default function Login() {
             </div>
             
             <div className="flex-[4] flex items-center justify-center pb-32">
-                <div className="w-[424px] flex flex-col gap-4 m-3">
+                <div className="w-[424px] flex flex-col gap-4 m-5">
                     <span className="text-3xl font-bold">Welcome to Lady Devils Hub!</span>
                     <span className="text-base text-foreground/60">Everything you need to stay connected with the team.</span>
                     <div className="flex flex-col gap-2 p-1 py-8 mt-1 border-t-1 border-b-1 border-foreground/25 relative">
