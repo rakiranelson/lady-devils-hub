@@ -37,7 +37,7 @@ export default function Login() {
                         <AlertIcon className="text-[#BDBCE1] text-[1.5rem] stroke-75 absolute -bottom-3 left-1/2"/>
                     </div>
                     
-                    <span className="text-foreground/50 text-sm mt-10">Need help signing in?  Please contact an administrator.</span>
+                    <span className="text-foreground/60 text-sm mt-10">Need help signing in?  Please contact an administrator.</span>
                 </div>
                 
             </div>
